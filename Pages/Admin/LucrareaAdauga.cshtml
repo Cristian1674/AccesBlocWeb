@@ -1,0 +1,94 @@
+@page
+@model AccesBlocWeb.Pages.Admin.LucrareaAdaugaModel
+@{
+    ViewData["Title"] = "Adaugă Lucrare";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+<div class="admin-page-header">
+    <h1><i class="fa fa-plus"></i> Adaugă Lucrare Nouă</h1>
+    <p>Completează detaliile lucrării care va apărea pe site.</p>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start;">
+    <div class="admin-form-wrap">
+        <form method="post" enctype="multipart/form-data">
+            <div class="admin-form-grid">
+                <div class="admin-form-group">
+                    <label>Titlu Lucrare *</label>
+                    <input type="text" asp-for="Lucrare.Titlu" placeholder="Ex: Bloc Rezidențial Satu Mare" required />
+                    <span asp-validation-for="Lucrare.Titlu" style="color:#dc2626;font-size:0.8rem;"></span>
+                </div>
+                <div class="admin-form-group">
+                    <label>Categorie *</label>
+                    <select asp-for="Lucrare.Categorie" required>
+                        <option value="">-- Selectează --</option>
+                        <option value="control-acces">Control Acces</option>
+                        <option value="automatizari">Automatizări Porți</option>
+                        <option value="electrice">Instalații Electrice</option>
+                    </select>
+                    <span asp-validation-for="Lucrare.Categorie" style="color:#dc2626;font-size:0.8rem;"></span>
+                </div>
+                <div class="admin-form-group">
+                    <label>Localitate</label>
+                    <input type="text" asp-for="Lucrare.Localitate" placeholder="Ex: Satu Mare" />
+                </div>
+                <div class="admin-form-group">
+                    <label>Anul Realizării</label>
+                    <input type="number" asp-for="Lucrare.An" min="2000" max="2030" />
+                </div>
+            </div>
+            <div class="admin-form-group">
+                <label>Descriere</label>
+                <textarea asp-for="Lucrare.Descriere" rows="4" placeholder="Descrie pe scurt lucrarea realizată..."></textarea>
+            </div>
+            <div class="admin-form-group">
+                <label>Tag-uri (separate prin virgulă)</label>
+                <input type="text" asp-for="Lucrare.TagUri" placeholder="Ex: RFID, Hikvision, Control Acces" />
+            </div>
+            <div class="admin-form-group">
+                <label>Imagine Lucrare</label>
+                <input type="file" name="Imagine" accept="image/*" id="imgInput" onchange="previewImg(this)"
+                       style="padding:8px;border:2px dashed #e2e8f0;border-radius:8px;cursor:pointer;width:100%;" />
+                <div class="img-placeholder" id="imgPlaceholder">
+                    <i class="fa fa-image"></i>
+                    <span>Nicio imagine selectată</span>
+                </div>
+                <img id="imgPreview" class="img-preview" style="display:none;" />
+            </div>
+            <div class="admin-form-group">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                    <input type="checkbox" asp-for="Lucrare.Activa" style="width:16px;height:16px;" />
+                    Afișează pe site (Activă)
+                </label>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button type="submit" class="btn-admin btn-admin-orange"><i class="fa fa-save"></i> Salvează Lucrarea</button>
+                <a asp-page="/Admin/Lucrari" class="btn-admin" style="background:#f1f5f9;color:#374151;"><i class="fa fa-times"></i> Anulează</a>
+            </div>
+        </form>
+    </div>
+    <div class="admin-form-wrap">
+        <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;"><i class="fa fa-lightbulb" style="color:#f59e0b;"></i> Sfaturi</h3>
+        <ul style="font-size:0.85rem;color:#64748b;line-height:1.8;padding-left:16px;">
+            <li>Titlul trebuie să fie descriptiv și specific</li>
+            <li>Adaugă categoria corectă pentru filtrare</li>
+            <li>Imaginea recomandată: 800x600px sau mai mare</li>
+            <li>Formatele acceptate: JPG, PNG, WebP</li>
+            <li>Tag-urile ajută la identificarea echipamentelor</li>
+        </ul>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        function previewImg(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imgPreview').src = e.target.result;
+                    document.getElementById('imgPreview').style.display = 'block';
+                    document.getElementById('imgPlaceholder').style.display = 'none';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

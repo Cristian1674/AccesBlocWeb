@@ -1,0 +1,210 @@
+@page
+@model DespreNoiModel
+@{
+    ViewData["Title"] = "Despre Noi";
+}
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+        <div class="page-hero-content">
+            <h1>Despre Noi</h1>
+            <div class="breadcrumb">
+                <a asp-page="/Index">Acasă</a>
+                <i class="fa fa-chevron-right"></i>
+                <span>Despre Noi</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="section">
+    <div class="container">
+        <div class="about-story-grid">
+            <div class="about-story-content">
+                <span class="section-tag">Povestea Noastră</span>
+                <h2 class="section-title">10 Ani de Excelență în Securitate</h2>
+                <p>Acces Bloc SRL a luat naștere în 2014 din pasiunea pentru tehnologie și dorința de a oferi soluții de securitate accesibile și de calitate pentru toți românii. Am pornit ca o mică echipă de 2 tehnicieni și am crescut constant, ajungând astăzi la o echipă de 10 profesioniști certificați.</p>
+                <p>De-a lungul anilor, am finalizat peste 500 de proiecte în Satu Mare și în județele din nord-vestul României, de la simple interfoane pentru blocuri rezidențiale, până la sisteme complexe de securitate pentru clădiri industriale și comerciale.</p>
+                <p>Misiunea noastră este simplă: să oferim fiecărui client exact soluția de care are nevoie, la cel mai bun raport calitate-preț, cu instalare profesionistă și suport post-vânzare de neegalat.</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2014</div>
+                        <div class="timeline-content">
+                            <h4>Înființarea Companiei</h4>
+                            <p>Primele proiecte de control acces în Satu Mare, 2 angajați.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-content">
+                            <h4>Extindere Servicii</h4>
+                            <p>Adăugarea serviciilor de automatizări porți și instalații electrice.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-content">
+                            <h4>100 de Proiecte</h4>
+                            <p>Prima sută de proiecte finalizate, echipa crește la 5 tehnicieni.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">
+                            <h4>500+ Proiecte</h4>
+                            <p>Peste 500 de proiecte, 10 angajați.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-story-image">
+                <div class="about-img-large">
+                    <div class="about-img-placeholder">
+                        <img src="~/image/sediu.jpg" alt="Sediul Acces Bloc">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="section values-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Valorile Noastre</span>
+            <h2 class="section-title">Ce Ne Diferențiază</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fa fa-certificate"></i></div>
+                <h3>Calitate Certificată</h3>
+                <p>Toți tehnicienii noștri sunt autorizați ANRE, IGPF și certificați de producătorii echipamentelor pe care le instalăm.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fa fa-handshake"></i></div>
+                <h3>Onestitate & Transparență</h3>
+                <p>Ofertăm transparent, fără costuri ascunse. Prețul din ofertă este prețul final — niciodată surprize neplăcute pe factură.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fa fa-clock"></i></div>
+                <h3>Respectăm Termenele</h3>
+                <p>Ne respectăm angajamentele. Dacă spunem că terminăm vineri, terminăm vineri. Punctualitatea este o valoare de bază.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fa fa-headset"></i></div>
+                <h3>Suport Continuu</h3>
+                <p>Nu dispărem după instalare. Oferim garanție extinsă, service rapid și consultanță telefonică gratuită permanent.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fa fa-recycle"></i></div>
+                <h3>Soluții Durabile</h3>
+                <p>Folosim exclusiv echipamente de top, proiectate să dureze minim 10 ani. Economisești bani pe termen lung.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fa fa-users"></i></div>
+                <h3>Echipă Dedicată</h3>
+                <p>Fiecare proiect are un manager de cont dedicat care te ține la curent și este disponibil pentru orice întrebare.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="section team-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Echipa</span>
+            <h2 class="section-title">Oamenii din Spatele Proiectelor</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="~/image/tehnician1.jpg" alt="Tehnician 1">
+                </div>
+                <h3>Andrei Moldovan</h3>
+                <span class="team-role">Director General</span>
+                <p>15 ani experiență în sisteme de securitate. Autorizat ANRE și IGPF.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="~/image/tehnician2.jpg" alt="Tehnician 2">
+                </div>
+                <h3>Cristian Bălan</h3>
+                <span class="team-role">Inginer Sisteme Acces</span>
+                <p>Specialist ZKTeco, Hikvision și sisteme biometrice. Certificat internațional.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="~/image/tehnician4.jpg" alt="Tehnician 4">
+                </div>
+                <h3>Mihai Petrescu</h3>
+                <span class="team-role">Tehnician Automatizări</span>
+                <p>Expert CAME, FAAC și NICE. Peste 200 de porți automate instalate.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">
+                    <img src="~/image/tehnician3.jpg" alt="Tehnician 3">
+                </div>
+                <h3>Radu Nistor</h3>
+                <span class="team-role">Electrician Autorizat ANRE</span>
+                <p>Instalații civile și industriale. Proiectant autorizat tablouri electrice.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section class="section certifications-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Acreditări</span>
+            <h2 class="section-title">Autorizații & Certificări</h2>
+        </div>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fa fa-award"></i></div>
+                <h4>Autorizație ANRE</h4>
+                <p>Gradul II pentru instalații electrice interioare și exterioare</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fa fa-shield-halved"></i></div>
+                <h4>Autorizație IGPF</h4>
+                <p>Instalare și service sisteme de securitate și supraveghere video</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fa fa-star"></i></div>
+                <h4>Partener Certificat CAME</h4>
+                <p>Instalator autorizat pentru automatizări porți și bariere CAME</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fa fa-medal"></i></div>
+                <h4>Partener ZKTeco</h4>
+                <p>Instalator și service autorizat pentru sisteme biometrice ZKTeco</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-content">
+            <h2>Lucrează cu profesioniști de încredere!</h2>
+            <p>Contactează-ne pentru a discuta despre proiectul tău și a primi o ofertă fără niciun angajament.</p>
+            <div class="cta-buttons">
+                <a asp-page="/CerereOferta" class="btn btn-primary">
+                    <i class="fa fa-paper-plane"></i> Solicită Ofertă
+                </a>
+                <a asp-page="/Contact" class="btn btn-outline">
+                    <i class="fa fa-phone"></i> Contactează-ne
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

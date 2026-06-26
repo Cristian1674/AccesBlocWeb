@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Acces Bloc SRL - Sisteme de control acces, automatizări porți și instalații electrice" />
+    <title>@ViewData["Title"] - Acces Bloc SRL</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar-left">
+                <span><i class="fa fa-phone"></i> +40 773 858 633</span>
+                <span><i class="fa fa-envelope"></i> office@accesbloc.ro</span>
+            </div>
+            <div class="topbar-right">
+                <span><i class="fa fa-clock"></i> Lun - Vin: 08:00 - 17:00</span>
+                <a href="https://www.facebook.com/profile.php?id=61572565229938" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" asp-page="/Index">
+                <img src="~/image/logo.png" alt="Acces Bloc SRL" class="navbar-logo" />
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Meniu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a asp-page="/Index" class="nav-link">Acasă</a></li>
+                <li class="dropdown">
+                    <a asp-page="/Servicii" class="nav-link">Servicii <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a asp-page="/Servicii" asp-fragment="control-acces"><i class="fa fa-fingerprint"></i> Control Acces</a></li>
+                        <li><a asp-page="/Servicii" asp-fragment="automatizari-porti"><i class="fa fa-door-open"></i> Automatizări Porți</a></li>
+                        <li><a asp-page="/Servicii" asp-fragment="instalatii-electrice"><i class="fa fa-bolt"></i> Instalații Electrice</a></li>
+                    </ul>
+                </li>
+                <li><a asp-page="/LucrariRealizate" class="nav-link">Lucrări Realizate</a></li>
+                <li><a asp-page="/Magazin" class="nav-link">Magazin</a></li>
+                <li><a asp-page="/DespreNoi" class="nav-link">Despre Noi</a></li>
+                <li><a asp-page="/Contact" class="nav-link">Contact</a></li>
+                <li><a asp-page="/CerereOferta" class="nav-link nav-cta">Cerere Ofertă</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <img src="~/image/logo.png" alt="Acces Bloc SRL" class="footer-logo-img" />
+                        </div>
+                        <p>Soluții profesionale de control acces, automatizări porți și instalații electrice pentru locuințe și afaceri.</p>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/profile.php?id=61572565229938"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/accesbloc/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://wa.me/4077858633"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Servicii</h4>
+                        <ul>
+                            <li><a asp-page="/Servicii" asp-fragment="automatizari-porti">Automatizări Porți</a></li>
+                            <li><a asp-page="/Servicii" asp-fragment="instalatii-electrice">Instalații Electrice</a></li>
+                            <li><a asp-page="/Servicii">Interfoane & Video</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Companie</h4>
+                        <ul>
+                            <li><a asp-page="/DespreNoi">Despre Noi</a></li>
+                            <li><a asp-page="/LucrariRealizate">Lucrări Realizate</a></li>
+                            <li><a asp-page="/CerereOferta">Cerere Ofertă</a></li>
+                            <li><a asp-page="/Contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <ul class="contact-list">
+                            <li><i class="fa fa-location-dot"></i> Str. Magnolia, Satu Mare</li>
+                            <li><i class="fa fa-phone"></i> +40 773 858 633</li>
+                            <li><i class="fa fa-envelope"></i> office@accesbloc.ro</li>
+                            <li><i class="fa fa-clock"></i> Lun - Vin: 08:00 - 17:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; @DateTime.Now.Year Acces Bloc SRL. Toate drepturile rezervate.</p>
+                <p>Designed with <i class="fa fa-heart" style="color:#e74c3c"></i> în România</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

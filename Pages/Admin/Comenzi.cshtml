@@ -1,0 +1,76 @@
+﻿@page
+@model AccesBlocWeb.Pages.Admin.ComenziAdminModel
+@{
+    ViewData["Title"] = "Comenzi";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h1><i class="fa fa-shopping-cart"></i> Comenzi</h1>
+    <p>Gestionează toate comenzile primite.</p>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Client</th>
+                <th>Telefon</th>
+                <th>Email</th>
+                <th>Total</th>
+                <th>Plată</th>
+                <th>Status</th>
+                <th>Data</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var comanda in Model.Comenzi)
+            {
+                <tr>
+                    <td style="color:#94a3b8;">#@comanda.Id</td>
+                    <td><strong>@comanda.Nume</strong></td>
+                    <td><a href="tel:@comanda.Telefon" style="color:#0d47a1;">@comanda.Telefon</a></td>
+                    <td><a href="mailto:@comanda.Email" style="color:#0d47a1;">@comanda.Email</a></td>
+                    <td><strong style="color:#0d47a1;">@comanda.Total.ToString("N2") RON</strong></td>
+                    <td>
+                        <span style="font-size:0.8rem;padding:4px 10px;border-radius:20px;font-weight:600;
+                            background:@(comanda.MetodaPlata == "Card" ? "#dbeafe" : "#dcfce7");
+                            color:@(comanda.MetodaPlata == "Card" ? "#1d4ed8" : "#16a34a");">
+                            @comanda.MetodaPlata
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge @(comanda.Status == "Noua" ? "badge-noua" : comanda.Status == "In Lucru" ? "badge-inlucru" : comanda.Status == "Finalizata" ? "badge-finalizata" : "badge-anulata")">
+                            @comanda.Status
+                        </span>
+                    </td>
+                    <td>@comanda.DataComanda.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <div style="display:flex;gap:6px;">
+                            <a asp-page="/Admin/ComandaDetalii" asp-route-id="@comanda.Id" class="btn-admin btn-admin-sm btn-admin-primary">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            <form method="post" asp-page-handler="Sterge" onsubmit="return confirm('Ștergi această comandă?')">
+                                <input type="hidden" name="id" value="@comanda.Id" />
+                                <button type="submit" class="btn-admin btn-admin-sm btn-admin-danger">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Comenzi.Any())
+            {
+                <tr>
+                    <td colspan="9" style="text-align:center;padding:40px;color:#94a3b8;">
+                        <i class="fa fa-shopping-cart" style="font-size:2rem;display:block;margin-bottom:8px;"></i>
+                        Nu există comenzi
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

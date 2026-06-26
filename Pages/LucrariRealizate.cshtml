@@ -1,0 +1,130 @@
+@page
+@model AccesBlocWeb.Pages.LucrariRealizateModel
+@{
+    ViewData["Title"] = "Lucrări Realizate";
+}
+
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+        <div class="page-hero-content">
+            <h1>Lucrări Realizate</h1>
+            <div class="breadcrumb">
+                <a asp-page="/Index">Acasă</a>
+                <i class="fa fa-chevron-right"></i>
+                <span>Lucrări Realizate</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="portfolio-stats">
+    <div class="container">
+        <div class="pstats-grid">
+            <div class="pstat"><i class="fa fa-building"></i><span class="pstat-num">500+</span><span class="pstat-label">Proiecte Finalizate</span></div>
+            <div class="pstat"><i class="fa fa-fingerprint"></i><span class="pstat-num">200+</span><span class="pstat-label">Sisteme Control Acces</span></div>
+            <div class="pstat"><i class="fa fa-door-open"></i><span class="pstat-num">180+</span><span class="pstat-label">Automatizări Porți</span></div>
+            <div class="pstat"><i class="fa fa-bolt"></i><span class="pstat-num">120+</span><span class="pstat-label">Instalații Electrice</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section portfolio-section">
+    <div class="container">
+        <div class="portfolio-filter">
+            <button class="filter-btn active" data-filter="all">Toate Proiectele</button>
+            <button class="filter-btn" data-filter="control-acces">Control Acces</button>
+            <button class="filter-btn" data-filter="automatizari">Automatizări Porți</button>
+            <button class="filter-btn" data-filter="electrice">Instalații Electrice</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+            @if (Model.Lucrari.Any())
+            {
+                @foreach (var lucrare in Model.Lucrari)
+                {
+                    <div class="portfolio-item" data-cat="@lucrare.Categorie">
+                        <div class="portfolio-img" style="@(!string.IsNullOrEmpty(lucrare.ImagePath) ? $"background-image:url('{lucrare.ImagePath}');background-size:cover;background-position:center;" : "background:linear-gradient(135deg,#1565c0,#0d47a1);")">
+                            <div class="portfolio-img-placeholder">
+                                @if (string.IsNullOrEmpty(lucrare.ImagePath))
+                                {
+                                    <i class="fa fa-image"></i>
+                                }
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">@lucrare.Categorie</span>
+                            <h3>@lucrare.Titlu</h3>
+                            <p>@lucrare.Localitate · @lucrare.An</p>
+                            <div class="portfolio-desc">@lucrare.Descriere</div>
+                            @if (!string.IsNullOrEmpty(lucrare.TagUri))
+                            {
+                                <div class="portfolio-tags">
+                                    @foreach (var tag in lucrare.TagUri.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                    {
+                                        <span>@tag.Trim()</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div style="grid-column:1/-1;text-align:center;padding:60px;color:#94a3b8;">
+                    <i class="fa fa-image" style="font-size:3rem;display:block;margin-bottom:16px;"></i>
+                    <p>Nu există lucrări adăugate încă. Adaugă din panoul de administrare.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Recenzii</span>
+            <h2 class="section-title">Ce Spun Clienții Noștri</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                <p>"Echipă profesionistă, lucrare impecabilă. Au montat sistemul de control acces pentru blocul nostru în 2 zile fără niciun deranj."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fa fa-user"></i></div>
+                    <div><strong>Ionescu Alexandru</strong><span>Administrator Bloc, Satu Mare</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                <p>"Poarta automată funcționează perfect de 2 ani fără nicio problemă. Instalarea a fost rapidă și prețul corect."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fa fa-user"></i></div>
+                    <div><strong>Maria Popescu</strong><span>Client Rezidențial, Satu Mare</span></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+                <p>"Am contractat toată instalația electrică. Totul la termen, documentație completă. Recomand cu toată încrederea!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fa fa-user"></i></div>
+                    <div><strong>Dan Mureșan</strong><span>Director, Spațiu Comercial Satu Mare</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-content">
+            <h2>Vrei un proiect similar?</h2>
+            <p>Spune-ne ce ai nevoie și îți pregătim o ofertă personalizată în maxim 24 de ore.</p>
+            <div class="cta-buttons">
+                <a asp-page="/CerereOferta" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Solicită Ofertă</a>
+            </div>
+        </div>
+    </div>
+</section>

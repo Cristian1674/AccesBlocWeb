@@ -1,0 +1,89 @@
+@page
+@model AccesBlocWeb.Pages.Admin.MesajeContactModel
+@{
+    ViewData["Title"] = "Mesaje Contact";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+<div class="admin-page-header">
+    <h1><i class="fa fa-envelope"></i> Mesaje Contact</h1>
+    <p>Toate mesajele primite prin formularul de contact.</p>
+</div>
+<div class="admin-table-wrap">
+    <div class="admin-table-header">
+        <h3>Total: @Model.Mesaje.Count mesaje
+            @if (Model.Mesaje.Any(m => !m.Citit))
+            {
+                <span class="badge badge-necitit" style="margin-left:8px;">@Model.Mesaje.Count(m => !m.Citit) necitite</span>
+            }
+        </h3>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr><th>#</th><th>Nume</th><th>Email</th><th>Telefon</th><th>Subiect</th><th>Data</th><th>Status</th><th>Acțiuni</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var mesaj in Model.Mesaje)
+            {
+                <tr style="@(!mesaj.Citit ? "font-weight:600;" : "")">
+                    <td style="color:#94a3b8;">#@mesaj.Id</td>
+                    <td>@mesaj.Nume</td>
+                    <td><a href="mailto:@mesaj.Email" style="color:#0d47a1;">@mesaj.Email</a></td>
+                    <td>@mesaj.Telefon</td>
+                    <td>@mesaj.Subiect</td>
+                    <td>@mesaj.DataTrimitere.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><span class="badge @(mesaj.Citit ? "badge-citit" : "badge-necitit")">@(mesaj.Citit ? "Citit" : "Necitit")</span></td>
+                    <td>
+                        <div style="display:flex;gap:6px;">
+                            <button onclick="showMesaj('@mesaj.Nume', '@mesaj.Email', '@mesaj.Subiect', '@mesaj.Mesaj.Replace("'","\\'")', '@mesaj.DataTrimitere.ToString("dd.MM.yyyy HH:mm")')"
+                                    class="btn-admin btn-admin-sm btn-admin-primary"><i class="fa fa-eye"></i></button>
+                            @if (!mesaj.Citit)
+                            {
+                                <form method="post" asp-page-handler="MarcheazaCitit">
+                                    <input type="hidden" name="id" value="@mesaj.Id" />
+                                    <button type="submit" class="btn-admin btn-admin-sm btn-admin-success"><i class="fa fa-check"></i></button>
+                                </form>
+                            }
+                            <form method="post" asp-page-handler="Sterge" onsubmit="return confirm('Ștergi acest mesaj?')">
+                                <input type="hidden" name="id" value="@mesaj.Id" />
+                                <button type="submit" class="btn-admin btn-admin-sm btn-admin-danger"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Mesaje.Any())
+            {
+                <tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:40px;"><i class="fa fa-inbox" style="font-size:2rem;display:block;margin-bottom:8px;"></i>Nu există mesaje</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div id="mesajModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:32px;max-width:560px;width:90%;position:relative;">
+        <button onclick="closeMesaj()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#64748b;"><i class="fa fa-times"></i></button>
+        <h3 id="modal-subiect" style="margin-bottom:16px;font-size:1.1rem;"></h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;font-size:0.85rem;">
+            <div><strong>De la:</strong> <span id="modal-nume"></span></div>
+            <div><strong>Email:</strong> <span id="modal-email"></span></div>
+            <div><strong>Data:</strong> <span id="modal-data"></span></div>
+        </div>
+        <div id="modal-mesaj" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;font-size:0.9rem;line-height:1.6;"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showMesaj(nume, email, subiect, mesaj, data) {
+            document.getElementById('modal-nume').textContent = nume;
+            document.getElementById('modal-email').textContent = email;
+            document.getElementById('modal-subiect').textContent = subiect;
+            document.getElementById('modal-mesaj').textContent = mesaj;
+            document.getElementById('modal-data').textContent = data;
+            document.getElementById('mesajModal').style.display = 'flex';
+        }
+        function closeMesaj() {
+            document.getElementById('mesajModal').style.display = 'none';
+        }
+    </script>
+}

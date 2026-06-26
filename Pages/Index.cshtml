@@ -1,0 +1,254 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Acasă";
+}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fa fa-shield-halved"></i> Autorizat ANRE & IGPF</div>
+            <h1 class="hero-title">
+                Siguranță și Control<br>
+                <span class="hero-accent">La Cel Mai Înalt Nivel</span>
+            </h1>
+            <p class="hero-desc">Sisteme profesionale de control acces, automatizări porți și instalații electrice pentru locuințe, blocuri și spații comerciale din toată România.</p>
+            <div class="hero-buttons">
+                <a asp-page="/CerereOferta" class="btn btn-primary">
+                    <i class="fa fa-paper-plane"></i> Solicită Ofertă Gratuită
+                </a>
+                <a asp-page="/LucrariRealizate" class="btn btn-outline">
+                    <i class="fa fa-images"></i> Vezi Lucrările Noastre
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num">500+</span>
+                    <span class="stat-label">Proiecte Finalizate</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num">10+</span>
+                    <span class="stat-label">Ani Experiență</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num">98%</span>
+                    <span class="stat-label">Clienți Mulțumiți</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span></span>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section services-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Ce Oferim</span>
+            <h2 class="section-title">Serviciile Noastre</h2>
+            <p class="section-desc">Oferim soluții complete și profesionale adaptate nevoilor fiecărui client</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa fa-fingerprint"></i>
+                </div>
+                <h3>Control Acces</h3>
+                <p>Sisteme moderne de control acces cu card, amprentă, cod PIN sau recunoaștere facială pentru blocuri, birouri și spații industriale.</p>
+                <ul class="service-features">
+                    <li><i class="fa fa-check"></i> Cititoare de carduri & amprente</li>
+                    <li><i class="fa fa-check"></i> Interfoane video color</li>
+                    <li><i class="fa fa-check"></i> Gestionare acces pe nivele</li>
+                    <li><i class="fa fa-check"></i> Rapoarte și monitorizare</li>
+                </ul>
+                <a asp-page="/Servicii" asp-fragment="control-acces" class="service-link">
+                    Află mai mult <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="service-card service-card--featured">
+                <div class="service-badge">Popular</div>
+                <div class="service-icon">
+                    <i class="fa fa-door-open"></i>
+                </div>
+                <h3>Automatizări Porți</h3>
+                <p>Sisteme de automatizare pentru porți culisante, batante și bariere auto cu telecomenzi, senzori și conexiune la smartphone.</p>
+                <ul class="service-features">
+                    <li><i class="fa fa-check"></i> Porți culisante & batante</li>
+                    <li><i class="fa fa-check"></i> Bariere auto & pietonale</li>
+                    <li><i class="fa fa-check"></i> Telecomenzi & aplicație mobilă</li>
+                    <li><i class="fa fa-check"></i> Senzori de siguranță</li>
+                </ul>
+                <a asp-page="/Servicii" asp-fragment="automatizari-porti" class="service-link">
+                    Află mai mult <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa fa-bolt"></i>
+                </div>
+                <h3>Instalații Electrice</h3>
+                <p>Proiectare și execuție instalații electrice interioare și exterioare, tablouri electrice, iluminat și prize pentru orice tip de construcție.</p>
+                <ul class="service-features">
+                    <li><i class="fa fa-check"></i> Instalații civile & industriale</li>
+                    <li><i class="fa fa-check"></i> Tablouri electrice</li>
+                    <li><i class="fa fa-check"></i> Iluminat arhitectural</li>
+                    <li><i class="fa fa-check"></i> Prize & circuite dedicate</li>
+                </ul>
+                <a asp-page="/Servicii" asp-fragment="instalatii-electrice" class="service-link">
+                    Află mai mult <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section about-home-section">
+    <div class="container">
+        <div class="about-home-grid">
+            <div class="about-home-image">
+                <div class="about-image-frame">
+                    <img src="~/image/echipa.jpg" alt="Echipa Acces Bloc" style="width:100%; height:100%; object-fit:cover;">
+                  
+                </div>
+                <div class="about-experience-badge">
+                    <span class="exp-num">10+</span>
+                    <span class="exp-text">Ani de<br>Experiență</span>
+                </div>
+            </div>
+            <div class="about-home-content">
+                <span class="section-tag">Despre Noi</span>
+                <h2 class="section-title">De ce să alegi<br>Acces Bloc SRL?</h2>
+                <p>Suntem o companie specializată cu peste 10 ani de experiență în domeniul sistemelor de securitate și automatizări. Oferim soluții complete, de la proiectare până la instalare și service.</p>
+                <div class="about-points">
+                    <div class="about-point">
+                        <div class="point-icon"><i class="fa fa-certificate"></i></div>
+                        <div>
+                            <h4>Autorizați și Certificați</h4>
+                            <p>Toți tehnicienii noștri sunt autorizați ANRE și IGPF, garantând lucrări conforme cu normativele în vigoare.</p>
+                        </div>
+                    </div>
+                    <div class="about-point">
+                        <div class="point-icon"><i class="fa fa-tools"></i></div>
+                        <div>
+                            <h4>Echipamente Premium</h4>
+                            <p>Lucrăm exclusiv cu echipamente de top de la producători recunoscuți: CAME, FAAC, NICE, Hikvision, ZKTeco.</p>
+                        </div>
+                    </div>
+                    <div class="about-point">
+                        <div class="point-icon"><i class="fa fa-headset"></i></div>
+                        <div>
+                            <h4>Suport Post-Vânzare</h4>
+                            <p>Oferim garanție extinsă și servicii de mentenanță pentru toate instalațiile realizate.</p>
+                        </div>
+                    </div>
+                </div>
+                <a asp-page="/DespreNoi" class="btn btn-primary">
+                    <i class="fa fa-arrow-right"></i> Mai multe despre noi
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="section projects-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Portofoliu</span>
+            <h2 class="section-title">Lucrări Recente</h2>
+            <p class="section-desc">Câteva dintre proiectele noastre finalizate cu succes</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image" style="background-image:url('/image/videointerfon2.jpg'); background-size:cover; background-position:center;">
+                    <div class="project-overlay">
+                        <span class="project-cat">Control Acces</span>
+                        <h4>Bloc Rezidențial — Satu Mare</h4>
+                        <p>Instalare sistem control acces cu interfon video pentru 48 de apartamente</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image" style="background-image:url('/image/PoartaNice.jpg'); background-size:cover; background-position:center;">
+                    <div class="project-overlay">
+                        <span class="project-cat">Automatizări Porți</span>
+                        <h4>Casă/Vilă — Satu Mare</h4>
+                        <p>Poartă batantă automată</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image" style="background-image:url('/image/instalatieindustriala.jpg'); background-size:cover; background-position:center;">
+                    <div class="project-overlay">
+                        <span class="project-cat">Instalații Electrice</span>
+                        <h4>Spațiu Industrial — Satu Mare</h4>
+                        <p>Instalație electrică completă pentru spațiu industrial de 500mp</p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image" style="background-image:url('/image/cititorcard.jpg'); background-size:cover; background-position:center;">
+                    <div class="project-overlay">
+                        <span class="project-cat">Control Acces</span>
+                        <h4>Clădire de Birouri — Satu Mare</h4>
+                        <p>Sistem integrat control acces cu pontaj și management angajați</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-40">
+            <a asp-page="/LucrariRealizate" class="btn btn-primary">
+                <i class="fa fa-images"></i> Vezi Toate Lucrările
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Partners / Brands -->
+<section class="section brands-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Parteneri</span>
+            <h2 class="section-title">Mărci cu care Lucrăm</h2>
+        </div>
+        <div class="brands-grid">
+            <div class="brand-item">CAME</div>
+            <div class="brand-item">FAAC</div>
+            <div class="brand-item">NICE</div>
+            <div class="brand-item">Hikvision</div>
+            <div class="brand-item">Electra</div>
+            <div class="brand-item">Urmet</div>
+            <div class="brand-item">Legrand</div>
+            <div class="brand-item">Schneider</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ai nevoie de o soluție de securitate?</h2>
+            <p>Contactează-ne astăzi pentru o consultanță gratuită și o ofertă personalizată fără niciun angajament.</p>
+            <div class="cta-buttons">
+                <a asp-page="/CerereOferta" class="btn btn-primary">
+                    <i class="fa fa-paper-plane"></i> Solicită Ofertă Gratuită
+                </a>
+                <a href="tel:+40755123456" class="btn btn-outline">
+                    <i class="fa fa-phone"></i> +40 773 858 633
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

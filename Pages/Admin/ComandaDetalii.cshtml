@@ -1,0 +1,118 @@
+﻿@page "{id:int}"
+@model AccesBlocWeb.Pages.Admin.ComandaDetaliiModel
+@{
+    ViewData["Title"] = "Detalii Comandă";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h1><i class="fa fa-shopping-cart"></i> Comandă #@Model.Comanda?.Id</h1>
+</div>
+
+@if (Model.Comanda == null)
+{
+    <p>Comanda nu a fost găsită.</p>
+    return;
+}
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start;">
+
+    <div>
+        <div class="admin-form-wrap" style="margin-bottom:20px;">
+            <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Produse Comandate</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Produs</th>
+                        <th>Preț Unitar</th>
+                        <th>Cantitate</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var linie in Model.Comanda.Linii)
+                    {
+                        <tr>
+                            <td><strong>@linie.NumeProdus</strong></td>
+                            <td>@linie.PretUnitar.ToString("N2") RON</td>
+                            <td>@linie.Cantitate buc</td>
+                            <td><strong style="color:#0d47a1;">@linie.Total.ToString("N2") RON</strong></td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" style="text-align:right;font-weight:700;">Total:</td>
+                        <td><strong style="color:#0d47a1;font-size:1.1rem;">@Model.Comanda.Total.ToString("N2") RON</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="admin-form-wrap">
+            <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Date Client</h3>
+            <div class="admin-form-grid">
+                <div>
+                    <label style="font-size:0.78rem;color:#64748b;font-weight:600;">NUME</label>
+                    <p style="font-weight:600;margin-top:4px;">@Model.Comanda.Nume</p>
+                </div>
+                <div>
+                    <label style="font-size:0.78rem;color:#64748b;font-weight:600;">TELEFON</label>
+                    <p style="margin-top:4px;"><a href="tel:@Model.Comanda.Telefon" style="color:#0d47a1;font-weight:600;">@Model.Comanda.Telefon</a></p>
+                </div>
+                <div>
+                    <label style="font-size:0.78rem;color:#64748b;font-weight:600;">EMAIL</label>
+                    <p style="margin-top:4px;"><a href="mailto:@Model.Comanda.Email" style="color:#0d47a1;">@Model.Comanda.Email</a></p>
+                </div>
+                <div>
+                    <label style="font-size:0.78rem;color:#64748b;font-weight:600;">ORAȘ</label>
+                    <p style="margin-top:4px;">@Model.Comanda.Oras</p>
+                </div>
+                <div>
+                    <label style="font-size:0.78rem;color:#64748b;font-weight:600;">ADRESĂ LIVRARE</label>
+                    <p style="margin-top:4px;">@Model.Comanda.Adresa</p>
+                </div>
+                <div>
+                    <label style="font-size:0.78rem;color:#64748b;font-weight:600;">METODĂ PLATĂ</label>
+                    <p style="margin-top:4px;font-weight:600;">@Model.Comanda.MetodaPlata</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="admin-form-wrap">
+            <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Status Comandă</h3>
+            <p style="margin-bottom:12px;font-weight:600;">Status curent: @Model.Comanda.Status</p>
+            <form method="post" asp-page-handler="SchimbaStatus">
+                <input type="hidden" name="id" value="@Model.Comanda.Id" />
+                <select name="status" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:0.9rem;width:100%;margin-bottom:12px;">
+                    <option value="Noua" selected="@(Model.Comanda.Status == "Noua")">Nouă</option>
+                    <option value="In Lucru" selected="@(Model.Comanda.Status == "In Lucru")">În Pregătire</option>
+                    <option value="Finalizata" selected="@(Model.Comanda.Status == "Finalizata")">Finalizată</option>
+                    <option value="Anulata" selected="@(Model.Comanda.Status == "Anulata")">Anulată</option>
+                </select>
+                <button type="submit" class="btn-admin btn-admin-primary" style="width:100%;justify-content:center;">
+                    <i class="fa fa-check"></i> Salvează Status
+                </button>
+            </form>
+        </div>
+
+        <div class="admin-form-wrap">
+            <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Informații</h3>
+            <div style="font-size:0.85rem;color:#64748b;">
+                <strong>Data:</strong> @Model.Comanda.DataComanda.ToString("dd.MM.yyyy HH:mm")
+            </div>
+            @if (!string.IsNullOrEmpty(Model.Comanda.StripePaymentId))
+            {
+                <div style="font-size:0.85rem;color:#64748b;margin-top:8px;">
+                    <strong>Stripe ID:</strong> @Model.Comanda.StripePaymentId
+                </div>
+            }
+        </div>
+
+        <a asp-page="/Admin/Comenzi" class="btn-admin btn-admin-sm" style="background:#f1f5f9;color:#374151;justify-content:center;">
+            <i class="fa fa-arrow-left"></i> Înapoi la Comenzi
+        </a>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿@page
+@model AccesBlocWeb.Pages.MagazinModel
+@{
+    ViewData["Title"] = "Magazin";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb"><a href="/">Acasă</a> › <span>Magazin</span></div>
+        <h1>Magazinul Nostru</h1>
+        <p>Echipamente profesionale de control acces și automatizări</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;">
+            <a href="/Magazin" class="btn-filter @(Model.Categorie == "" ? "active" : "")">Toate</a>
+            <a href="/Magazin?categorie=control-acces" class="btn-filter @(Model.Categorie == "control-acces" ? "active" : "")">Control Acces</a>
+            <a href="/Magazin?categorie=automatizari" class="btn-filter @(Model.Categorie == "automatizari" ? "active" : "")">Automatizări Porți</a>
+            <a href="/Magazin?categorie=electrice" class="btn-filter @(Model.Categorie == "electrice" ? "active" : "")">Instalații Electrice</a>
+        </div>
+
+        @if (!Model.Produse.Any())
+        {
+            <div style="text-align:center;padding:80px 0;color:#64748b;">
+                <i class="fa fa-box-open" style="font-size:3rem;display:block;margin-bottom:16px;"></i>
+                <p>Nu există produse în această categorie.</p>
+            </div>
+        }
+        else
+        {
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;">
+                @foreach (var produs in Model.Produse)
+                {
+                    <div class="produs-card">
+                        @if (!string.IsNullOrEmpty(produs.ImagePath))
+                        {
+                            <div class="produs-img" style="background-image:url('@produs.ImagePath');background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#ffffff;">
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="produs-img" style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;">
+                                <i class="fa fa-box" style="font-size:3rem;color:#94a3b8;"></i>
+                            </div>
+                        }
+                        <div class="produs-info">
+                            <span class="produs-categorie">@produs.Categorie</span>
+                            <h3 class="produs-nume">@produs.Nume</h3>
+                            <p class="produs-descriere">@produs.Descriere</p>
+                            <div class="produs-footer">
+                                <span class="produs-pret">@produs.Pret.ToString("N2") RON</span>
+                                @if (produs.Stoc > 0)
+                                {
+                                    <a href="/Produs/@produs.Id" class="btn-primary btn-sm">Vezi Detalii</a>
+                                }
+                                else
+                                {
+                                    <span style="color:#ef4444;font-size:0.85rem;font-weight:600;">Stoc epuizat</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

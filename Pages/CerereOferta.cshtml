@@ -1,0 +1,167 @@
+@page
+@model AccesBlocWeb.Pages.CerereOfertaPageModel
+@{
+    ViewData["Title"] = "Cerere Ofertă";
+}
+
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+        <div class="page-hero-content">
+            <h1>Cerere Ofertă</h1>
+            <div class="breadcrumb">
+                <a asp-page="/Index">Acasă</a>
+                <i class="fa fa-chevron-right"></i>
+                <span>Cerere Ofertă</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section cerere-section">
+    <div class="container">
+        <div class="cerere-grid">
+            <div class="cerere-sidebar">
+                <div class="cerere-info-box">
+                    <h3><i class="fa fa-paper-plane"></i> Trimite Cererea Ta</h3>
+                    <p>Completează formularul și îți vom pregăti o ofertă personalizată în maxim <strong>24 de ore lucrătoare</strong>.</p>
+                    <ul class="cerere-benefits">
+                        <li><i class="fa fa-check"></i> Ofertă gratuită, fără obligații</li>
+                        <li><i class="fa fa-check"></i> Consultanță tehnică inclusă</li>
+                        <li><i class="fa fa-check"></i> Răspuns în maxim 24h</li>
+                        <li><i class="fa fa-check"></i> Prețuri competitive</li>
+                        <li><i class="fa fa-check"></i> Garanție lucrare</li>
+                    </ul>
+                </div>
+                <div class="cerere-contact-box">
+                    <h4>Sau contactează-ne direct:</h4>
+                    <a href="tel:+40773858633" class="cerere-contact-item">
+                        <i class="fa fa-phone"></i>
+                        <div><span>Telefon</span><strong>0773 858 633</strong></div>
+                    </a>
+                    <a href="mailto:office@accesbloc.ro" class="cerere-contact-item">
+                        <i class="fa fa-envelope"></i>
+                        <div><span>Email</span><strong>office@accesbloc.ro</strong></div>
+                    </a>
+                    <div class="cerere-contact-item">
+                        <i class="fa fa-clock"></i>
+                        <div><span>Program</span><strong>Lun-Vin: 08:00 - 17:00</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cerere-form-wrap">
+                @if (Model.TrimisSucces)
+                {
+                    <div class="alert-success">
+                        <div class="alert-icon"><i class="fa fa-circle-check"></i></div>
+                        <div>
+                            <h3>Cererea ta a fost trimisă cu succes!</h3>
+                            <p>Îți mulțumim! Vei fi contactat în maxim 24 de ore lucrătoare.</p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <form method="post" class="oferta-form">
+                        <h2 class="form-title">Completează datele tale</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label asp-for="Cerere.Nume"></label>
+                                <input asp-for="Cerere.Nume" class="form-control" placeholder="Ex: Ion Popescu" />
+                                <span asp-validation-for="Cerere.Nume" class="field-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Cerere.Telefon"></label>
+                                <input asp-for="Cerere.Telefon" class="form-control" placeholder="Ex: 0773 858 633" />
+                                <span asp-validation-for="Cerere.Telefon" class="field-error"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label asp-for="Cerere.Email"></label>
+                                <input asp-for="Cerere.Email" class="form-control" placeholder="Ex: email@exemplu.ro" />
+                                <span asp-validation-for="Cerere.Email" class="field-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Cerere.Localitate"></label>
+                                <input asp-for="Cerere.Localitate" class="form-control" placeholder="Ex: Satu Mare" />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label asp-for="Cerere.ServiciuSolicitat"></label>
+                                <select asp-for="Cerere.ServiciuSolicitat" class="form-control">
+                                    <option value="">-- Selectează un serviciu --</option>
+                                    <option value="Control Acces">Control Acces</option>
+                                    <option value="Automatizări Porți">Automatizări Porți</option>
+                                    <option value="Instalații Electrice">Instalații Electrice</option>
+                                    <option value="Interfoane & Video">Interfoane & Video</option>
+                                    <option value="Sisteme TVCC">Sisteme TVCC</option>
+                                    <option value="Combinat / Mai Multe">Combinat / Mai Multe Servicii</option>
+                                </select>
+                                <span asp-validation-for="Cerere.ServiciuSolicitat" class="field-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Cerere.TipImobil"></label>
+                                <select asp-for="Cerere.TipImobil" class="form-control">
+                                    <option value="">-- Selectează tipul --</option>
+                                    <option value="Casă / Vilă">Casă / Vilă</option>
+                                    <option value="Bloc Rezidențial">Bloc Rezidențial</option>
+                                    <option value="Clădire Birouri">Clădire Birouri</option>
+                                    <option value="Spațiu Comercial">Spațiu Comercial</option>
+                                    <option value="Spațiu Industrial">Spațiu Industrial</option>
+                                    <option value="Altul">Altul</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Cerere.Descriere"></label>
+                            <textarea asp-for="Cerere.Descriere" class="form-control" rows="5"
+                                placeholder="Descrie pe scurt ce ai nevoie..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label asp-for="Cerere.Buget"></label>
+                                <select asp-for="Cerere.Buget" class="form-control">
+                                    <option value="">-- Buget aproximativ --</option>
+                                    <option value="Sub 1.000 RON">Sub 1.000 RON</option>
+                                    <option value="1.000 - 3.000 RON">1.000 - 3.000 RON</option>
+                                    <option value="3.000 - 7.000 RON">3.000 - 7.000 RON</option>
+                                    <option value="7.000 - 15.000 RON">7.000 - 15.000 RON</option>
+                                    <option value="Peste 15.000 RON">Peste 15.000 RON</option>
+                                    <option value="Necunoscut">Nu știu încă</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Cerere.SursaInfo"></label>
+                                <select asp-for="Cerere.SursaInfo" class="form-control">
+                                    <option value="">-- Selectează --</option>
+                                    <option value="Google">Google / Internet</option>
+                                    <option value="Facebook">Facebook</option>
+                                    <option value="Recomandare">Recomandare</option>
+                                    <option value="Altul">Altul</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-check-group">
+                            <label class="checkbox-label">
+                                <input asp-for="Cerere.AccordGDPR" type="checkbox" class="checkbox-input" />
+                                <span class="checkbox-custom"></span>
+                                <span>Sunt de acord cu <a href="#" class="link">politica de confidențialitate</a>. *</span>
+                            </label>
+                            <span asp-validation-for="Cerere.AccordGDPR" class="field-error"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full">
+                            <i class="fa fa-paper-plane"></i> Trimite Cererea de Ofertă
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

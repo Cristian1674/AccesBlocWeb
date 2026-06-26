@@ -1,0 +1,61 @@
+﻿@page
+@model AccesBlocWeb.Pages.Admin.ProdusAdaugaModel
+@{
+    ViewData["Title"] = "Adaugă Produs";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h1><i class="fa fa-plus"></i> Adaugă Produs Nou</h1>
+</div>
+
+<div class="admin-form-wrap" style="max-width:700px;">
+    <form method="post" enctype="multipart/form-data">
+        <div class="admin-form-grid">
+            <div class="admin-form-group">
+                <label>Nume Produs *</label>
+                <input type="text" asp-for="Produs.Nume" placeholder="Ex: Cititor Card RFID" required />
+            </div>
+            <div class="admin-form-group">
+                <label>Categorie *</label>
+                <select asp-for="Produs.Categorie" required>
+                    <option value="">-- Selectează --</option>
+                    <option value="control-acces">Control Acces</option>
+                    <option value="automatizari">Automatizări Porți</option>
+                    <option value="electrice">Instalații Electrice</option>
+                </select>
+            </div>
+            <div class="admin-form-group">
+                <label>Preț (RON) *</label>
+                <input type="number" asp-for="Produs.Pret" step="0.01" min="0" required />
+            </div>
+            <div class="admin-form-group">
+                <label>Stoc *</label>
+                <input type="number" asp-for="Produs.Stoc" min="0" required />
+            </div>
+        </div>
+        <div class="admin-form-group">
+            <label>Descriere</label>
+            <textarea asp-for="Produs.Descriere" rows="4" placeholder="Descrie produsul..."></textarea>
+        </div>
+        <div class="admin-form-group">
+            <label>Imagine Produs</label>
+            <input type="file" name="Imagine" id="imgInput"
+                   style="padding:8px;border:2px dashed #e2e8f0;border-radius:8px;cursor:pointer;width:100%;" />
+        </div>
+        <div class="admin-form-group">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                <input type="checkbox" asp-for="Produs.Activ" style="width:16px;height:16px;" />
+                Afișează pe site (Activ)
+            </label>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+            <button type="submit" class="btn-admin btn-admin-orange">
+                <i class="fa fa-save"></i> Salvează Produsul
+            </button>
+            <a asp-page="/Admin/Produse" class="btn-admin" style="background:#f1f5f9;color:#374151;">
+                <i class="fa fa-times"></i> Anulează
+            </a>
+        </div>
+    </form>
+</div>

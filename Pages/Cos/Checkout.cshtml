@@ -1,0 +1,197 @@
+﻿@page
+@model AccesBlocWeb.Pages.Cos.CheckoutModel
+@{
+    ViewData["Title"] = "Finalizează Comanda";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb"><a href="/">Acasă</a> › <a href="/Cos">Coș</a> › <span>Checkout</span></div>
+        <h1>Finalizează Comanda</h1>
+    </div>
+</section>
+
+<section class="section" style="background:#f8fafc;">
+    <div class="container">
+        <div style="display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:start;">
+
+            <div>
+                <form method="post">
+
+                    <!-- Date Personale -->
+                    <div style="background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+                        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
+                            <span style="width:32px;height:32px;background:#0d47a1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.85rem;">1</span>
+                            Date Personale
+                        </h3>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div>
+                                <label style="font-size:0.82rem;font-weight:600;color:#64748b;display:block;margin-bottom:6px;">NUME COMPLET *</label>
+                                <input type="text" asp-for="Comanda.Nume" required
+                                       style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;transition:border 0.2s;"
+                                       placeholder="Ion Popescu" />
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem;font-weight:600;color:#64748b;display:block;margin-bottom:6px;">TELEFON *</label>
+                                <input type="text" asp-for="Comanda.Telefon" required
+                                       style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;"
+                                       placeholder="07XX XXX XXX" />
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem;font-weight:600;color:#64748b;display:block;margin-bottom:6px;">EMAIL *</label>
+                                <input type="email" asp-for="Comanda.Email" required
+                                       style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;"
+                                       placeholder="email@exemplu.ro" />
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem;font-weight:600;color:#64748b;display:block;margin-bottom:6px;">ORAȘ *</label>
+                                <input type="text" asp-for="Comanda.Oras" required
+                                       style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;"
+                                       placeholder="Satu Mare" />
+                            </div>
+                        </div>
+                        <div style="margin-top:16px;">
+                            <label style="font-size:0.82rem;font-weight:600;color:#64748b;display:block;margin-bottom:6px;">ADRESĂ LIVRARE *</label>
+                            <input type="text" asp-for="Comanda.Adresa" required
+                                   style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;"
+                                   placeholder="Str. Exemplu, Nr. 1, Bl. A, Ap. 1" />
+                        </div>
+                    </div>
+
+                    <!-- Metoda Plata -->
+                    <div style="background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+                        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;">
+                            <span style="width:32px;height:32px;background:#0d47a1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.85rem;">2</span>
+                            Metodă de Plată
+                        </h3>
+                        <div style="display:flex;flex-direction:column;gap:12px;">
+                            <label id="labelCash" onclick="selectMetoda('Cash')"
+                                   style="display:flex;align-items:center;gap:16px;padding:16px 20px;border:2px solid #0d47a1;border-radius:12px;cursor:pointer;background:#f0f7ff;">
+                                <input type="radio" name="Comanda.MetodaPlata" value="Cash" checked style="display:none;" />
+                                <div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                                    <i class="fa fa-money-bill" style="color:#16a34a;font-size:1.2rem;"></i>
+                                </div>
+                                <div>
+                                    <p style="font-weight:700;margin:0;color:#0f172a;">Cash la Livrare</p>
+                                    <p style="color:#64748b;font-size:0.85rem;margin:0;">Plătești când primești comanda</p>
+                                </div>
+                                <i class="fa fa-check-circle" id="checkCash" style="margin-left:auto;color:#0d47a1;font-size:1.3rem;"></i>
+                            </label>
+
+                            <label id="labelCard" onclick="selectMetoda('Card')"
+                                   style="display:flex;align-items:center;gap:16px;padding:16px 20px;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;">
+                                <input type="radio" name="Comanda.MetodaPlata" value="Card" style="display:none;" />
+                                <div style="width:44px;height:44px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                                    <i class="fa fa-credit-card" style="color:#0d47a1;font-size:1.2rem;"></i>
+                                </div>
+                                <div>
+                                    <p style="font-weight:700;margin:0;color:#0f172a;">Plată Online cu Cardul</p>
+                                    <p style="color:#64748b;font-size:0.85rem;margin:0;">Plată securizată prin Stripe</p>
+                                </div>
+                                <i class="fa fa-check-circle" id="checkCard" style="margin-left:auto;color:#e2e8f0;font-size:1.3rem;"></i>
+                            </label>
+                        </div>
+
+                        <div id="stripeForm" style="display:none;margin-top:16px;padding:16px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
+                            <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:8px;color:#374151;">Date Card</label>
+                            <div id="card-element" style="padding:14px;border:2px solid #e2e8f0;border-radius:10px;background:#fff;"></div>
+                            <div id="card-errors" style="color:#ef4444;font-size:0.85rem;margin-top:8px;"></div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="stripeToken" id="stripeToken" />
+
+                    <button type="submit"
+                            style="width:100%;padding:18px;background:#f97316;color:#fff;border:none;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+                        <i class="fa fa-lock"></i> Plasează Comanda
+                    </button>
+                </form>
+            </div>
+
+            <!-- Sumar -->
+            <div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:100px;">
+                <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid #f1f5f9;">
+                    <i class="fa fa-shopping-cart" style="color:#0d47a1;"></i> Sumar Comandă
+                </h3>
+                @foreach (var item in Model.Produse)
+                {
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath" style="width:44px;height:44px;border-radius:8px;object-fit:cover;" />
+                            }
+                            <div>
+                                <p style="font-weight:600;font-size:0.9rem;margin:0;">@item.NumeProdus</p>
+                                <p style="color:#94a3b8;font-size:0.8rem;margin:0;">x@(item.Cantitate)</p>
+                            </div>
+                        </div>
+                        <span style="font-weight:700;color:#0f172a;white-space:nowrap;">@item.Total.ToString("N2") RON</span>
+                    </div>
+                }
+                <div style="border-top:2px solid #f1f5f9;padding-top:16px;margin-top:8px;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#64748b;font-size:0.9rem;">
+                        <span>Subtotal</span>
+                        <span>@Model.Total.ToString("N2") RON</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:16px;color:#64748b;font-size:0.9rem;">
+                        <span>Livrare</span>
+                        <span style="color:#16a34a;font-weight:600;">Gratuit</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;">
+                        <span>Total</span>
+                        <span style="color:#0d47a1;">@Model.Total.ToString("N2") RON</span>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;padding:12px;background:#f0fdf4;border-radius:10px;display:flex;align-items:center;gap:8px;">
+                    <i class="fa fa-shield-halved" style="color:#16a34a;"></i>
+                    <span style="font-size:0.82rem;color:#15803d;">Comandă securizată și protejată</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        var stripe = Stripe('@Model.StripePublishableKey');
+        var elements = stripe.elements();
+        var card = elements.create('card');
+        card.mount('#card-element');
+
+        card.on('change', function(e) {
+        document.getElementById('card-errors').textContent = e.error ? e.error.message : '';
+        });
+
+        function selectMetoda(metoda) {
+        var isCash = metoda === 'Cash';
+        document.getElementById('stripeForm').style.display = isCash ? 'none' : 'block';
+        document.getElementById('labelCash').style.borderColor = isCash ? '#0d47a1' : '#e2e8f0';
+        document.getElementById('labelCard').style.borderColor = isCash ? '#e2e8f0' : '#0d47a1';
+        document.getElementById('labelCash').style.background = isCash ? '#f0f7ff' : '#fff';
+        document.getElementById('labelCard').style.background = isCash ? '#fff' : '#f0f7ff';
+        document.getElementById('checkCash').style.color = isCash ? '#0d47a1' : '#e2e8f0';
+        document.getElementById('checkCard').style.color = isCash ? '#e2e8f0' : '#0d47a1';
+        document.querySelector('input[value="Cash"]').checked = isCash;
+        document.querySelector('input[value="Card"]').checked = !isCash;
+        }
+
+        document.querySelector('form').addEventListener('submit', async function(e) {
+        var metoda = document.querySelector('input[name="Comanda.MetodaPlata"]:checked').value;
+        if (metoda === 'Card') {
+        e.preventDefault();
+        var result = await stripe.createToken(card);
+        if (result.error) {
+        document.getElementById('card-errors').textContent = result.error.message;
+        } else {
+        document.getElementById('stripeToken').value = result.token.id;
+        this.submit();
+        }
+        }
+        });
+    </script>
+}

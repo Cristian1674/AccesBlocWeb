@@ -1,0 +1,96 @@
+@page "{id:int}"
+@model AccesBlocWeb.Pages.Admin.LucrareaEditeazaModel
+@{
+    ViewData["Title"] = "Editează Lucrare";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+<div class="admin-page-header">
+    <h1><i class="fa fa-pen"></i> Editează Lucrare</h1>
+    <p>Modifică detaliile lucrării existente.</p>
+</div>
+@if (Model.Lucrare == null) { <p>Lucrarea nu a fost găsită.</p> return; }
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start;">
+    <div class="admin-form-wrap">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Lucrare.Id" />
+            <input type="hidden" asp-for="Lucrare.ImagePath" />
+            <input type="hidden" asp-for="Lucrare.DataAdaugare" />
+            <div class="admin-form-grid">
+                <div class="admin-form-group">
+                    <label>Titlu Lucrare *</label>
+                    <input type="text" asp-for="Lucrare.Titlu" required />
+                </div>
+                <div class="admin-form-group">
+                    <label>Categorie *</label>
+                    <select asp-for="Lucrare.Categorie" required>
+                        <option value="">-- Selectează --</option>
+                        <option value="control-acces">Control Acces</option>
+                        <option value="automatizari">Automatizări Porți</option>
+                        <option value="electrice">Instalații Electrice</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label>Localitate</label>
+                    <input type="text" asp-for="Lucrare.Localitate" />
+                </div>
+                <div class="admin-form-group">
+                    <label>Anul Realizării</label>
+                    <input type="number" asp-for="Lucrare.An" min="2000" max="2030" />
+                </div>
+            </div>
+            <div class="admin-form-group">
+                <label>Descriere</label>
+                <textarea asp-for="Lucrare.Descriere" rows="4"></textarea>
+            </div>
+            <div class="admin-form-group">
+                <label>Tag-uri (separate prin virgulă)</label>
+                <input type="text" asp-for="Lucrare.TagUri" />
+            </div>
+            <div class="admin-form-group">
+                <label>Imagine Lucrare</label>
+                @if (!string.IsNullOrEmpty(Model.Lucrare.ImagePath))
+                {
+                    <div style="margin-bottom:12px;">
+                        <p style="font-size:0.82rem;color:#64748b;margin-bottom:8px;">Imagine curentă:</p>
+                        <img src="@Model.Lucrare.ImagePath" alt="Imagine curentă" style="width:200px;height:140px;object-fit:cover;border-radius:8px;border:2px solid #e2e8f0;" />
+                    </div>
+                }
+                <input type="file" name="Imagine" accept="image/*" id="imgInput" onchange="previewImg(this)"
+                       style="padding:8px;border:2px dashed #e2e8f0;border-radius:8px;cursor:pointer;width:100%;" />
+                <p style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Lasă gol pentru a păstra imaginea existentă</p>
+                <img id="imgPreview" class="img-preview" style="display:none;" />
+            </div>
+            <div class="admin-form-group">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                    <input type="checkbox" asp-for="Lucrare.Activa" style="width:16px;height:16px;" />
+                    Afișează pe site (Activă)
+                </label>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button type="submit" class="btn-admin btn-admin-orange"><i class="fa fa-save"></i> Salvează Modificările</button>
+                <a asp-page="/Admin/Lucrari" class="btn-admin" style="background:#f1f5f9;color:#374151;"><i class="fa fa-times"></i> Anulează</a>
+            </div>
+        </form>
+    </div>
+    <div class="admin-form-wrap">
+        <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Informații</h3>
+        <div style="font-size:0.85rem;color:#64748b;display:flex;flex-direction:column;gap:8px;">
+            <div><i class="fa fa-calendar" style="width:16px;"></i> <strong>Adăugată:</strong> @Model.Lucrare.DataAdaugare.ToString("dd.MM.yyyy")</div>
+            <div><i class="fa fa-tag" style="width:16px;"></i> <strong>Categorie:</strong> @Model.Lucrare.Categorie</div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        function previewImg(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imgPreview').src = e.target.result;
+                    document.getElementById('imgPreview').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

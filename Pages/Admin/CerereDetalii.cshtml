@@ -1,0 +1,102 @@
+@page "{id:int}"
+@model AccesBlocWeb.Pages.Admin.CerereDetaliiModel
+@{
+    ViewData["Title"] = "Detalii Cerere";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+    var statusCurent = Model.Cerere?.Status ?? "Noua";
+}
+
+<div class="admin-page-header">
+    <h1><i class="fa fa-file-lines"></i> Detalii Cerere #@Model.Cerere?.Id</h1>
+</div>
+
+@if (Model.Cerere == null)
+{
+    <p>Cererea nu a fost gasita.</p>
+    return;
+}
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start;">
+
+    <div class="admin-form-wrap">
+        <h3 style="margin-bottom:20px;font-size:1rem;font-weight:700;">Informatii Client</h3>
+        <div class="admin-form-grid">
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">NUME</label>
+                <p style="font-weight:600;color:#0f172a;margin-top:4px;">@Model.Cerere.Nume</p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">TELEFON</label>
+                <p style="margin-top:4px;"><a href="tel:@Model.Cerere.Telefon" style="color:#0d47a1;font-weight:600;">@Model.Cerere.Telefon</a></p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">EMAIL</label>
+                <p style="margin-top:4px;"><a href="mailto:@Model.Cerere.Email" style="color:#0d47a1;">@Model.Cerere.Email</a></p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">LOCALITATE</label>
+                <p style="margin-top:4px;">@Model.Cerere.Localitate</p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">SERVICIU SOLICITAT</label>
+                <p style="margin-top:4px;font-weight:600;">@Model.Cerere.ServiciuSolicitat</p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">TIP IMOBIL</label>
+                <p style="margin-top:4px;">@Model.Cerere.TipImobil</p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">BUGET ESTIMAT</label>
+                <p style="margin-top:4px;">@Model.Cerere.Buget</p>
+            </div>
+            <div>
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">SURSA</label>
+                <p style="margin-top:4px;">@Model.Cerere.SursaInfo</p>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Cerere.Descriere))
+        {
+            <div style="margin-top:16px;">
+                <label style="font-size:0.78rem;color:#64748b;font-weight:600;">DESCRIERE CERINTA</label>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-top:8px;font-size:0.9rem;line-height:1.6;">
+                    @Model.Cerere.Descriere
+                </div>
+            </div>
+        }
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="admin-form-wrap">
+            <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Status Cerere</h3>
+            <p style="margin-bottom:12px;font-weight:600;">Status curent: @statusCurent</p>
+            <form method="post" asp-page-handler="SchimbaStatus">
+                <input type="hidden" name="id" value="@Model.Cerere.Id" />
+                <div style="margin-bottom:12px;">
+                    <label style="font-size:0.85rem;font-weight:600;color:#374151;display:block;margin-bottom:6px;">
+                        Schimba Status
+                    </label>
+                    <select name="status" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:0.9rem;width:100%;outline:none;background:#fff;">
+                        <option value="Noua">Noua</option>
+                        <option value="In Lucru">In Lucru</option>
+                        <option value="Finalizata">Finalizata</option>
+                        <option value="Anulata">Anulata</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-admin btn-admin-primary" style="width:100%;justify-content:center;">
+                    <i class="fa fa-check"></i> Salveaza Status
+                </button>
+            </form>
+        </div>
+
+        <div class="admin-form-wrap">
+            <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700;">Informatii</h3>
+            <div style="font-size:0.85rem;color:#64748b;">
+                <strong>Data:</strong> @Model.Cerere.DataTrimitere.ToString("dd.MM.yyyy HH:mm")
+            </div>
+        </div>
+
+        <a asp-page="/Admin/CereriOferta" class="btn-admin btn-admin-sm" style="background:#f1f5f9;color:#374151;justify-content:center;">
+            <i class="fa fa-arrow-left"></i> Inapoi la liste
+        </a>
+    </div>
+</div>

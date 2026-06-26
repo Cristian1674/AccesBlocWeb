@@ -1,0 +1,59 @@
+@page
+@model AccesBlocWeb.Pages.Admin.CereriOfertaAdminModel
+@{
+    ViewData["Title"] = "Cereri Ofertă";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+
+<div class="admin-page-header">
+    <h1><i class="fa fa-paper-plane"></i> Cereri Ofertă</h1>
+    <p>Gestionează toate cererile de ofertă primite de la clienți.</p>
+</div>
+
+<div class="admin-table-wrap">
+    <div class="admin-table-header">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a asp-page="/Admin/CereriOferta" class="btn-admin btn-admin-primary btn-admin-sm">Toate (@Model.TotalCereri)</a>
+            <a asp-page="/Admin/CereriOferta" asp-route-status="Nouă" class="btn-admin btn-admin-sm" style="background:#dbeafe;color:#1d4ed8;">Noi (@Model.CereriNoi)</a>
+            <a asp-page="/Admin/CereriOferta" asp-route-status="In Lucru" class="btn-admin btn-admin-sm" style="background:#ffedd5;color:#ea580c;">În Lucru (@Model.CereriInLucru)</a>
+            <a asp-page="/Admin/CereriOferta" asp-route-status="Finalizata" class="btn-admin btn-admin-sm" style="background:#dcfce7;color:#16a34a;">Finalizate (@Model.CereriFinalizate)</a>
+        </div>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr><th>#</th><th>Nume</th><th>Telefon</th><th>Email</th><th>Serviciu</th><th>Localitate</th><th>Data</th><th>Status</th><th>Acțiuni</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var cerere in Model.Cereri)
+            {
+                <tr>
+                    <td style="color:#94a3b8;">#@cerere.Id</td>
+                    <td><strong>@cerere.Nume</strong></td>
+                    <td><a href="tel:@cerere.Telefon" style="color:#0d47a1;">@cerere.Telefon</a></td>
+                    <td><a href="mailto:@cerere.Email" style="color:#0d47a1;">@cerere.Email</a></td>
+                    <td>@cerere.ServiciuSolicitat</td>
+                    <td>@cerere.Localitate</td>
+                    <td>@cerere.DataTrimitere.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <span class="badge @(cerere.Status == "Nouă" ? "badge-noua" : cerere.Status == "În Lucru" ? "badge-inlucru" : cerere.Status == "Finalizată" ? "badge-finalizata" : "badge-anulata")">
+                            @cerere.Status
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex;gap:6px;">
+                            <a asp-page="/Admin/CerereDetalii" asp-route-id="@cerere.Id" class="btn-admin btn-admin-sm btn-admin-primary"><i class="fa fa-eye"></i></a>
+                            <form method="post" asp-page-handler="Sterge" onsubmit="return confirm('Ștergi această cerere?')">
+                                <input type="hidden" name="id" value="@cerere.Id" />
+                                <button type="submit" class="btn-admin btn-admin-sm btn-admin-danger"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Cereri.Any())
+            {
+                <tr><td colspan="9" style="text-align:center;color:#94a3b8;padding:40px;"><i class="fa fa-inbox" style="font-size:2rem;display:block;margin-bottom:8px;"></i>Nu există cereri</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,66 @@
+@page
+@model AccesBlocWeb.Pages.Admin.LucrariModel
+@{
+    ViewData["Title"] = "Lucrări Realizate";
+    Layout = "/Pages/Admin/_LayoutAdmin.cshtml";
+}
+<div class="admin-page-header">
+    <h1><i class="fa fa-images"></i> Lucrări Realizate</h1>
+    <p>Gestionează portofoliul de lucrări afișat pe site.</p>
+</div>
+@if (Model.Succes)
+{
+    <div class="admin-alert-success"><i class="fa fa-circle-check"></i> Operațiunea a fost realizată cu succes!</div>
+}
+<div style="margin-bottom:20px;">
+    <a asp-page="/Admin/LucrareaAdauga" class="btn-admin btn-admin-orange"><i class="fa fa-plus"></i> Adaugă Lucrare Nouă</a>
+</div>
+<div class="admin-table-wrap">
+    <div class="admin-table-header"><h3>Total: @Model.Lucrari.Count lucrări</h3></div>
+    <table class="admin-table">
+        <thead>
+            <tr><th>Imagine</th><th>Titlu</th><th>Categorie</th><th>Localitate</th><th>An</th><th>Status</th><th>Acțiuni</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var lucrare in Model.Lucrari)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(lucrare.ImagePath))
+                        {
+                            <img src="@lucrare.ImagePath" alt="@lucrare.Titlu" style="width:70px;height:50px;object-fit:cover;border-radius:6px;" />
+                        }
+                        else
+                        {
+                            <div style="width:70px;height:50px;background:#f1f5f9;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#94a3b8;"><i class="fa fa-image"></i></div>
+                        }
+                    </td>
+                    <td><strong>@lucrare.Titlu</strong></td>
+                    <td><span class="badge badge-noua">@lucrare.Categorie</span></td>
+                    <td>@lucrare.Localitate</td>
+                    <td>@lucrare.An</td>
+                    <td><span class="badge @(lucrare.Activa ? "badge-finalizata" : "badge-anulata")">@(lucrare.Activa ? "Activă" : "Inactivă")</span></td>
+                    <td>
+                        <div style="display:flex;gap:6px;">
+                            <a asp-page="/Admin/LucrareaEditeaza" asp-route-id="@lucrare.Id" class="btn-admin btn-admin-sm btn-admin-primary"><i class="fa fa-pen"></i></a>
+                            <form method="post" asp-page-handler="ToggleActiva">
+                                <input type="hidden" name="id" value="@lucrare.Id" />
+                                <button type="submit" class="btn-admin btn-admin-sm @(lucrare.Activa ? "btn-admin-danger" : "btn-admin-success")">
+                                    <i class="fa @(lucrare.Activa ? "fa-eye-slash" : "fa-eye")"></i>
+                                </button>
+                            </form>
+                            <form method="post" asp-page-handler="Sterge" onsubmit="return confirm('Ștergi această lucrare?')">
+                                <input type="hidden" name="id" value="@lucrare.Id" />
+                                <button type="submit" class="btn-admin btn-admin-sm btn-admin-danger"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Lucrari.Any())
+            {
+                <tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:40px;"><i class="fa fa-images" style="font-size:2rem;display:block;margin-bottom:8px;"></i>Nu există lucrări adăugate încă</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

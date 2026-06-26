@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Admin Acces Bloc</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/admin.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="admin-body">
+
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">
+                <img src="~/image/logo.png" alt="Acces Bloc SRL" style="height:55px; width:auto; object-fit:contain;" />
+            </div>
+            <div>
+                <span class="sidebar-title">Acces Bloc</span>
+                <span class="sidebar-sub">Admin Panel</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a asp-page="/Admin/Dashboard" class="sidebar-link">
+                <i class="fa fa-gauge"></i> Dashboard
+            </a>
+            <a asp-page="/Admin/CereriOferta" class="sidebar-link">
+                <i class="fa fa-paper-plane"></i> Cereri Ofertă
+            </a>
+            <a asp-page="/Admin/MesajeContact" class="sidebar-link">
+                <i class="fa fa-envelope"></i> Mesaje Contact
+            </a>
+            <a asp-page="/Admin/Lucrari" class="sidebar-link">
+                <i class="fa fa-images"></i> Lucrări Realizate
+            </a>
+            <a asp-page="/Admin/Produse" class="sidebar-link">
+                <i class="fa fa-box"></i> Produse
+            </a>
+            <a asp-page="/Admin/Comenzi" class="sidebar-link">
+                <i class="fa fa-shopping-cart"></i> Comenzi
+            </a>
+            <div class="sidebar-divider"></div>
+            <a asp-page="/Index" class="sidebar-link">
+                <i class="fa fa-globe"></i> Vezi Site-ul
+            </a>
+            <a asp-page="/Admin/Logout" class="sidebar-link sidebar-logout">
+                <i class="fa fa-right-from-bracket"></i> Deconectare
+            </a>
+        </nav>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+            <div class="admin-topbar-right">
+                <span class="admin-user">
+                    <i class="fa fa-user-circle"></i>
+                    @User.Identity?.Name
+                </span>
+            </div>
+        </header>
+        <main class="admin-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (sidebarToggle && sidebar) {
+            sidebarToggle.addEventListener('click', function () {
+                sidebar.classList.toggle('open');
+            });
+        }
+        const links = document.querySelectorAll('.sidebar-link');
+        links.forEach(link => {
+            if (link.getAttribute('href') === window.location.pathname) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
